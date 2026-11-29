@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GlobalConnect Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <h1>GlobalConnect Dashboard</h1>
+
+    <div class="card">
+        <h2>Temperature</h2>
+        <p><span id="temp">0</span> °C</p>
+    </div>
+
+    <div class="card">
+        <h2>Humidity</h2>
+        <p><span id="hum">0</span> %</p>
+    </div>
+
+    <div class="card">
+        <h2>Tower Status</h2>
+        <p id="tower" class="not-available">Not Available</p>
+    </div>
+
+    <div class="card">
+        <h2>Drone Status</h2>
+        <p id="drone" class="not-available">Not Available</p>
+    </div>
+
+    <div class="card">
+        <h2>Satellite Status</h2>
+        <p id="satellite" class="not-available">Not Available</p>
+    </div>
+
+    <div class="card">
+        <h2>AI Selected Network</h2>
+        <p class="network"><span id="network">No Network</span></p>
+    </div>
+
+    <div class="card">
+        <h2>Signal Strength</h2>
+        <p><span id="sig">0</span> %</p>
+    </div>
+
+    <button onclick="location.reload()" class="refresh-btn">Refresh Data</button>
+
+    <div class="graph-card">
+        <h2>Network Performance</h2>
+        <canvas id="networkChart" height="120"></canvas>
+    </div>
+
+    <script>
+        // Live Chart Setup
+        const ctx = document.getElementById('networkChart');
+        const liveChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Signal Strength %',
+                    data: [],
+                    borderColor: '#36a2eb',
+                    backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                    borderWidth: 2,
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                animation: false,
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: { display: true, text: 'Signal %' }
+                    },
+                    x: {
+                        title: { display: true, text: 'Time' }
+                    }
+                }
+            }
+        });
+
+        function updateStatus(elementId, isAvailable) {
+            const el = document.getElementById(elementId);
+            if (isAvailable) {
+                el.innerHTML = "Available";
+                el.className = "available";
+            } else {
+                el.innerHTML = "Not Available";
+                el.className = "not-available";
+            }
+        }
+
+
+        function fetchData() {
+            fetch('/data')
+          .then(response => response.json())
+          .then(data => {
+                document.getElementById('temp').innerHTML = data.temperature;
+                document.getElementById('hum').innerHTML = data.humidity;
+                document.getElementById('sig').innerHTML = data.signal;
+                document.getElementById('network').innerHTML = data.network;
+
+                updateStatus('tower', data.network === "Tower");
+                updateStatus('drone', data.network === "Drone");
+                updateStatus('satellite', data.network === "Satellite");
+
+        
+                let time = new Date().toLocaleTimeString();
+                liveChart.data.labels.push(time);
+                liveChart.data.datasets[0].data.push(data.signal);
+
+        
+                if(liveChart.data.labels.length > 15) {
+                    liveChart.data.labels.shift();
+                    liveChart.data.datasets[0].data.shift();
+                }
+                liveChart.update();
+            })
+          .catch(error => console.log('Error:', error));
+        }
+
+    
+        fetchData();
+        setInterval(fetchData, 1000);
+    </script>
+
+</body>
+</html>

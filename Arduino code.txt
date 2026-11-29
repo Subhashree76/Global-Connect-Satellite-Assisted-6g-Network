@@ -1,0 +1,101 @@
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+#include <DHT.h>
+
+#define DHTPIN 4
+#define DHTTYPE DHT11
+
+
+#define LED_GREEN 18   
+#define LED_YELLOW 5   
+#define LED_RED 19     
+
+DHT dht(DHTPIN, DHTTYPE);
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+int signalStrength;
+String network;
+
+void setup()
+{
+  Serial.begin(115200);
+
+  dht.begin();
+
+  lcd.init();
+  lcd.backlight();
+
+  
+  pinMode(LED_GREEN, OUTPUT);
+  pinMode(LED_YELLOW, OUTPUT);
+  pinMode(LED_RED, OUTPUT);
+
+  lcd.setCursor(0,0);
+  lcd.print("GLOBALCONNECT");
+  lcd.setCursor(0,1);
+  lcd.print("SYSTEM START");
+  delay(2000);
+
+  lcd.clear();
+  randomSeed(millis());
+}
+
+void loop()
+{
+  float temperature = dht.readTemperature();
+  float humidity = dht.readHumidity();
+
+  signalStrength = random(1,101);
+
+  if(signalStrength > 70)
+  {
+    network = "Tower";
+  }
+  else if(signalStrength > 40)
+  {
+    network = "Drone";
+  }
+  else
+  {
+    network = "Satellite";
+  }
+
+  Serial.print(temperature);
+  Serial.print(",");
+  Serial.print(humidity);
+  Serial.print(",");
+  Serial.print(signalStrength);
+  Serial.print(",");
+  Serial.println(network);
+
+
+  digitalWrite(LED_GREEN, LOW);
+  digitalWrite(LED_YELLOW, LOW);
+  digitalWrite(LED_RED, LOW);
+
+  
+  if (network == "Tower") {
+    digitalWrite(LED_GREEN, HIGH);
+  }
+  else if (network == "Drone") {
+    digitalWrite(LED_YELLOW, HIGH);
+  }
+  else {
+    digitalWrite(LED_RED, HIGH);
+  }
+
+  lcd.clear();
+  lcd.setCursor(0,0);
+  lcd.print("S:");
+  lcd.print(signalStrength);
+  lcd.print("% ");
+  lcd.print(network);
+
+  lcd.setCursor(0,1);
+  lcd.print("T:");
+  lcd.print(temperature);
+  lcd.print(" H:");
+  lcd.print(humidity);
+
+  delay(2000);
+}
