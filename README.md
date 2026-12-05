@@ -1,513 +1,321 @@
-# GlobalConnect-satellite-assisted-6g-network
+# 🌐 GlobalConnect – Satellite-Assisted 6G Network
 
-🌐 GlobalConnect – Satellite-Assisted 6G Network
-Intelligent Hybrid Connectivity Using Terrestrial Towers, Drones & Satellite Networks
+### AI-Driven Intelligent Connectivity Using IoT, Tower, Drone & Satellite Networks
 
-<p align="center">
-<b>Building a smarter, more reliable and accessible connectivity ecosystem for the next generation of communication.</b>
-</p>
+\<p align="center">   \<b>Connecting People Beyond Network Boundaries\</b> \</p>
 
-<p align="center">
-<img src="https://img.shields.io/badge/Domain-6G%20Communication-blueviolet?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Technology-IoT-success?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Platform-ESP32-orange?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Backend-Python%20%7C%20Flask-blue?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Status-Prototype-yellow?style=for-the-badge" />
-</p>
+\<p align="center">   \<img src="[https://img.shields.io/badge/Project-GlobalConnect-blue?style=for-the-badge](https://img.shields.io/badge/Project-GlobalConnect-blue?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Technology-IoT-green?style=for-the-badge](https://img.shields.io/badge/Technology-IoT-green?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Network-6G-purple?style=for-the-badge](https://img.shields.io/badge/Network-6G-purple?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Status-Prototype-orange?style=for-the-badge](https://img.shields.io/badge/Status-Prototype-orange?style=for-the-badge)" /> \</p>
 
-📌 Overview
+---
 
-GlobalConnect – Satellite-Assisted 6G Network is an IoT-based smart connectivity prototype designed to demonstrate intelligent network selection using three different communication infrastructures:
+## 📌 About the Project
 
-📡 Terrestrial Tower Network
-🚁 Drone-Based Network
-🛰️ Satellite Communication Network
+**GlobalConnect – Satellite-Assisted 6G Network** is an IoT-based smart connectivity prototype designed to demonstrate intelligent network selection using three different communication options: terrestrial towers, aerial drones, and satellite networks.
 
-The project explores how multiple communication infrastructures can work together to provide more flexible and reliable connectivity, especially in remote areas, disaster-affected regions, rural locations, and places where conventional network infrastructure is unavailable or unreliable.
+The project aims to provide reliable connectivity in different network conditions by selecting an available communication network based on signal strength and network availability.
 
-The system combines an ESP32-based hardware prototype, environmental sensor monitoring, network-selection logic, Python-based processing, and a real-time web dashboard.
+The system uses an ESP32 microcontroller to collect environmental data through a DHT11 sensor. It monitors temperature, humidity, and signal strength, and displays the selected network through an LCD display and LED indicators.
 
-The dashboard displays temperature, humidity, signal strength, network selection status, and a live signal-strength graph.
+A Python-based network selection module demonstrates intelligent network selection, while a Flask-based web application provides a real-time monitoring dashboard.
 
-The primary goal is to demonstrate the concept of intelligent hybrid connectivity as a foundation for future 6G communication systems.
+The main idea is to explore how terrestrial, aerial, and satellite communication technologies can work together to support future 6G connectivity.
 
-🎯 Project Objectives
-Develop a hybrid connectivity model integrating terrestrial, aerial, and satellite communication concepts.
-Demonstrate intelligent selection between available network options.
-Monitor environmental parameters using IoT sensors.
-Display real-time sensor and network information through a web-based dashboard.
-Explore connectivity solutions for areas with limited or disrupted network infrastructure.
-Build a prototype that can be extended with AI-based network optimization and future 6G technologies.
-✨ Key Features
-1. Hybrid Network Architecture
+## 🎯 Project Objectives
 
-The project represents three communication layers:
+- To develop an intelligent connectivity prototype for future 6G networks.
+- To demonstrate the integration of Tower, Drone, and Satellite networks.
+- To monitor environmental conditions using IoT sensors.
+- To demonstrate network selection based on signal strength and availability.
+- To display network information through an LCD and LED indicators.
+- To develop a web-based dashboard for monitoring network information.
+- To explore the concept of seamless connectivity in remote and low-network areas.
 
-Network	Role
-📡 Tower Network	Primary terrestrial connectivity
-🚁 Drone Network	Aerial connectivity support
-🛰️ Satellite Network	Connectivity option for remote and underserved areas
-2. Intelligent Network Selection
+## 🌍 Proposed Network Architecture
 
-The prototype includes network-selection logic to determine which network should be selected.
+The GlobalConnect prototype demonstrates three connectivity options:
 
-The Python module (ai_network.py) demonstrates network availability checks and network selection using simulated signal and availability values.
+### 1. 📡 Tower Network
 
-The ESP32 firmware also demonstrates threshold-based network selection using generated signal-strength values.
+- Represents terrestrial mobile network connectivity.
+- Selected when the signal strength is strong in the ESP32 prototype.
+- Indicated using a Green LED.
 
-Note: The current implementation is a prototype. It does not yet perform real communication handovers between physical tower, drone, and satellite networks.
-3. IoT-Based Environmental Monitoring
+### 2. 🚁 Drone Network
 
-An ESP32 microcontroller collects environmental information using a DHT11 sensor.
+- Represents an aerial communication platform.
+- Selected when the signal strength is at a medium level in the ESP32 prototype.
+- Indicated using a Yellow LED.
 
-The monitored parameters include:
+### 3. 🛰️ Satellite Network
 
-Temperature (°C)
-Relative humidity (%)
-Simulated signal strength (%)
-Selected network type
-4. Real-Time Web Dashboard
+- Represents satellite-assisted connectivity.
+- Selected when the signal strength is weak in the ESP32 prototype.
+- Indicated using a Red LED.
 
-The web dashboard provides a visual representation of the system's current status.
+## ⚙️ How the System Works
 
-Dashboard features include:
+The project follows these steps:
 
-Live temperature monitoring
-Live humidity monitoring
-Network selection display
-Tower, drone, and satellite status indicators
-Signal-strength monitoring
-Dynamic signal-strength graph
-Automatic data refresh
-5. Hardware Status Indicators
+1. The ESP32 starts the system and initializes the connected components.
+2. The DHT11 sensor collects temperature and humidity readings.
+3. Signal strength is generated for the prototype.
+4. The system checks the signal strength.
+5. Based on predefined conditions, it selects Tower, Drone, or Satellite connectivity.
+6. The selected network is displayed on the 16×2 LCD.
+7. The corresponding LED indicator turns ON.
+8. Sensor readings, signal strength, and selected network are transmitted through Serial Communication.
+9. The Flask-based web application provides a dashboard for monitoring the available information.
 
-Three LEDs indicate the selected network:
+## ✨ Key Features
 
-LED	Network	Indication
-🟢 Green	Tower	Tower selected
-🟡 Yellow	Drone	Drone selected
-🔴 Red	Satellite	Satellite selected
-6. LCD-Based Monitoring
+- **Intelligent Network Selection:** Demonstrates selection among Tower, Drone, and Satellite networks.
+- **IoT-Based Monitoring:** Collects temperature and humidity data using DHT11.
+- **Signal Strength Monitoring:** Demonstrates network selection using signal strength values.
+- **LCD Display:** Displays signal strength, temperature, humidity, and selected network.
+- **LED Indicators:** Provides visual identification of the selected network.
+- **AI Network Module:** Demonstrates network availability and selection logic using Python.
+- **Web Dashboard:** Provides a browser-based interface for monitoring network information.
+- **Satellite-Assisted Connectivity Concept:** Explores connectivity support for areas with limited terrestrial network coverage.
 
-A 16×2 I2C LCD displays the selected network, signal strength, temperature, and humidity directly on the hardware prototype.
+## 🛠️ Technologies Used
 
-🏗️ System Architecture
+### Hardware Components
 
-The project consists of four major layers:
+| Component                   | Purpose                             |
+| --------------------------- | ----------------------------------- |
+| ESP32 DevKit V1             | Main microcontroller                |
+| DHT11 Sensor                | Temperature and humidity monitoring |
+| 16×2 I2C LCD                | Displaying system information       |
+| Green LED                   | Tower network indication            |
+| Yellow LED                  | Drone network indication            |
+| Red LED                     | Satellite network indication        |
+| Breadboard and Jumper Wires | Hardware connections                |
 
-Layer 1: Hardware and Sensor Layer
+### Software Technologies
 
-The ESP32 acts as the primary microcontroller.
+| Technology           | Purpose                             |
+| -------------------- | ----------------------------------- |
+| Python               | Network selection logic             |
+| Flask                | Web application                     |
+| HTML                 | Dashboard structure                 |
+| CSS                  | Dashboard styling                   |
+| JavaScript           | Dashboard interactions              |
+| Arduino IDE          | ESP32 programming                   |
+| Serial Communication | ESP32-to-computer data transmission |
+| VS Code              | Development environment             |
 
-It receives environmental data from the DHT11 sensor and controls the LCD and LED indicators.
+## 🧠 Network Selection Logic
 
-Layer 2: Network Selection Layer
+The ESP32 prototype uses the following signal-strength conditions:
 
-The prototype uses network-selection logic to represent the selection of tower, drone, or satellite connectivity.
+| Signal Strength | Selected Network | LED    |
+| --------------- | ---------------- | ------ |
+| Above 70%       | Tower            | Green  |
+| 41%–70%         | Drone            | Yellow |
+| 1%–40%          | Satellite        | Red    |
 
-The current firmware uses signal-strength thresholds, while the standalone Python module demonstrates availability-based selection.
+The Python network module separately demonstrates network availability-based selection.
 
-Layer 3: Backend Processing Layer
+It generates sample signal and availability values for Tower, Drone, and Satellite networks and selects an available network using predefined priority logic.
 
-Python and Flask handle serial communication with the ESP32 and expose the collected data through a web API.
+**Note:** These are prototype-level demonstration mechanisms, not a production-grade AI model or real satellite communication connection.
 
-Layer 4: Visualization Layer
+## 🔌 Hardware Pin Configuration
 
-The frontend uses HTML, CSS, JavaScript, and Chart.js to display live monitoring information.
+### ESP32 Connections
 
-Architecture Flow
-text
-                 GLOBALCONNECT SYSTEM
-                          |
-                          |
-                   ESP32 Controller
-                          |
-                +---------+---------+
-                |                   |
-             DHT11              Network Logic
-             Sensor                  |
-                |          +---------+---------+
-                |          |         |         |
-                |        Tower     Drone   Satellite
-                |          |         |         |
-                |          +---------+---------+
-                |                    |
-                +--------------------+
-                          |
-                  Serial Communication
-                          |
-                    Python Backend
-                       (Flask)
-                          |
-                     REST API
-                     (/data)
-                          |
-                   Web Dashboard
-                          |
-              +-----------+-----------+
-              |           |           |
-          Temperature  Humidity  Signal Strength
-                                      |
-                               Live Chart
+| Component      | ESP32 GPIO Pin |
+| -------------- | -------------- |
+| DHT11 Data Pin | GPIO 4         |
+| Green LED      | GPIO 18        |
+| Yellow LED     | GPIO 5         |
+| Red LED        | GPIO 19        |
+| LCD SDA        | I2C SDA        |
+| LCD SCL        | I2C SCL        |
 
-🔄 How the System Works
+**LCD Configuration:**
 
-The working process can be divided into the following steps:
+- Display: 16×2 I2C LCD
+- I2C Address: 0x27
 
-Step 1: Sensor Data Collection
+## 📁 Project Structure
 
-The ESP32 reads temperature and humidity values from the DHT11 sensor.
-
-Step 2: Network Selection
-
-The prototype generates a signal-strength value and selects a network according to the programmed thresholds:
-
-Signal Strength	Selected Network
-Above 70%	Tower
-41%–70%	Drone
-1%–40%	Satellite
-
-Step 3: Hardware Indication
-
-The corresponding LED is activated, and the selected network information is displayed on the LCD.
-
-Step 4: Serial Data Transmission
-
-The ESP32 sends sensor and network information to the computer through serial communication.
-
-Step 5: Backend Processing
-
-The Python Flask application reads serial data and makes the latest values available through the /data endpoint.
-
-Step 6: Dashboard Visualization
-
-The frontend periodically requests updated information from the Flask API and refreshes the displayed values and signal-strength graph.
-
-🛠️ Technologies Used
-Hardware
-Component	Purpose
-ESP32	Main microcontroller
-DHT11	Temperature and humidity monitoring
-16×2 I2C LCD	Hardware information display
-Green LED	Tower network indication
-Yellow LED	Drone network indication
-Red LED	Satellite network indication
-Jumper Wires	Hardware connections
-Breadboard	Circuit prototyping
-Software and Programming
-Technology	Purpose
-Python	Backend development and network-selection demonstration
-Flask	Web application and API
-Arduino C++	ESP32 programming
-HTML5	Dashboard structure
-CSS3	Dashboard styling
-JavaScript	Dynamic dashboard updates
-Chart.js	Live signal-strength visualization
-PySerial	ESP32 serial communication
-📁 Project Structure
-text
+```text
 Global-Connect-Satellite-Assisted-6g-Network/
 │
-├── Arduino code.txt     # ESP32 firmware
+├── Arduino code.txt    # ESP32 hardware programming
 │
-├── ai_network.py        # Network selection demonstration
+├── ai_network.py       # Network selection module
 │
-├── app.py               # Flask backend application
+├── app.py              # Flask web application
 │
-├── index.html           # Web dashboard interface
+├── index.html          # Dashboard interface
 │
-├── style.css            # Dashboard styling
+├── style.css           # Dashboard styling
 │
-└── README.md            # Project documentation
+└── README.md           # Project documentation
+```
 
+## 💻 Installation and Setup
 
-Note: The current repository keeps the frontend files in the root directory. Flask's render_template() and static file conventions expect the following structure when using the existing application code:
+### Prerequisites
 
-text
-Global-Connect-Satellite-Assisted-6g-Network/
-│
-├── app.py
-├── ai_network.py
-├── Arduino code.txt
-│
-├── templates/
-│   └── index.html
-│
-└── static/
-    └── style.css
+Make sure you have installed:
 
+- Python 3.x
+- Arduino IDE
+- Visual Studio Code
+- ESP32 Board Package
+- Required Arduino libraries
 
-Move index.html into templates/ and style.css into static/ before running the Flask application without changing its existing paths.
+### Step 1: Clone the Repository
 
-⚙️ Hardware Setup
-Required Connections
+Open your terminal and execute:
 
-The following pin assignments are used in the current ESP32 firmware.
-
-Component	ESP32 Pin
-DHT11 Data	GPIO 4
-Green LED	GPIO 18
-Yellow LED	GPIO 5
-Red LED	GPIO 19
-I2C LCD SDA	Board-specific I2C SDA
-I2C LCD SCL	Board-specific I2C SCL
-
-The LCD uses I2C address 0x27 in the current firmware.
-
-Important: Verify the I2C pins for your ESP32 board and use appropriate current-limiting resistors for the LEDs. Check the sensor and LCD voltage requirements before connecting the hardware.
-
-💻 Installation and Setup
-Prerequisites
-
-Make sure the following are installed:
-
-Python 3.9 or later
-Arduino IDE
-ESP32 board support package
-USB cable for ESP32
-Required Arduino libraries
-A modern web browser
-Step 1: Clone the Repository
-bash
+```bash
 git clone https://github.com/Subhashree76/Global-Connect-Satellite-Assisted-6g-Network.git
+```
 
+### Step 2: Open the Project
 
-Navigate to the project directory:
-
-bash
+```bash
 cd Global-Connect-Satellite-Assisted-6g-Network
+```
 
-Step 2: Install Python Dependencies
+Open the folder in Visual Studio Code.
 
-Install the required packages:
+### Step 3: Install Python Dependencies
 
-bash
+```bash
 pip install flask pyserial
+```
 
-Step 3: Configure the ESP32
-Open Arduino IDE.
-Open Arduino code.txt.
-Install the required libraries:
-Wire
-LiquidCrystal_I2C
-DHT sensor library
-Select the appropriate ESP32 board.
-Connect the ESP32 through USB.
-Upload the firmware.
-Step 4: Configure the Serial Port
+### Step 4: Install Arduino Libraries
 
-Open app.py and locate:
+Install the following libraries through Arduino IDE Library Manager:
 
-python
-ser = serial.Serial('COM6', 115200, timeout=1)
+- DHT sensor library
+- LiquidCrystal I2C
+- Adafruit Unified Sensor
 
+### Step 5: Upload ESP32 Code
 
-Replace COM6 with the serial port assigned to your ESP32.
+1. Open Arduino IDE.
+2. Open `Arduino code.txt`.
+3. Select the ESP32 DevKit V1 board.
+4. Select the correct COM port.
+5. Upload the program to ESP32.
+6. Connect the hardware components properly.
 
-Examples:
+### Step 6: Run the Python Network Module
 
-Windows:
+```bash
+python ai_network.py
+```
 
-python
-ser = serial.Serial('COM6', 115200, timeout=1)
+This executes the Python network selection demonstration.
 
+### Step 7: Start the Flask Application
 
-Linux:
-
-python
-ser = serial.Serial('/dev/ttyUSB0', 115200, timeout=1)
-
-
-macOS:
-
-python
-ser = serial.Serial('/dev/cu.usbserial-0001', 115200, timeout=1)
-
-
-Use the actual serial port available on your computer.
-
-Make sure the Arduino Serial Monitor is closed before starting the Flask application, because the same serial port cannot normally be accessed by both applications simultaneously.
-
-Step 5: Start the Flask Application
-
-Run:
-
-bash
+```bash
 python app.py
+```
 
+Open the local address displayed in the terminal in your web browser.
 
-After successful startup, the Flask application will be available at:
+## 📊 Expected Output
 
-text
-http://127.0.0.1:5000
+The project demonstrates the following outputs:
 
+**Hardware Output**
 
-Open this address in your browser to access the GlobalConnect dashboard.
+- Temperature readings.
+- Humidity readings.
+- Signal strength percentage.
+- Selected network name.
+- Corresponding LED indication.
+- LCD-based system monitoring.
 
-Step 6: Monitor Live Data
+**Software Output**
 
-Once the ESP32 is connected and transmitting serial data, the dashboard will display:
+- Network availability information.
+- Network selection results.
+- Web-based monitoring interface.
+- Dashboard representation of system information.
 
-Temperature
-Humidity
-Selected network
-Signal strength
-Network status
-Live signal-strength graph
-📊 Dashboard Preview
+## 🌟 Applications
 
-The GlobalConnect dashboard is designed to provide a centralized monitoring interface.
+The proposed GlobalConnect concept can be useful in exploring connectivity solutions for:
 
-The dashboard includes:
+- Remote and rural areas.
+- Disaster management communication.
+- Emergency connectivity systems.
+- Smart city infrastructure.
+- IoT-based communication systems.
+- Areas with limited terrestrial network coverage.
+- Future satellite-assisted communication networks.
 
-Dashboard Section	Information
-Temperature	Current temperature in °C
-Humidity	Current relative humidity
-Tower Status	Tower selection status
-Drone Status	Drone selection status
-Satellite Status	Satellite selection status
-AI Selected Network	Selected network
-Signal Strength	Current signal value
-Network Performance	Live signal-strength graph
-
-The graph displays recent signal-strength readings over time.
-
-🧠 Network Selection Logic
-
-The project demonstrates two approaches to network selection.
-
-ESP32-Based Selection
-
-The ESP32 firmware generates a signal-strength value and applies threshold-based selection.
-
-cpp
-if (signalStrength > 70)
-{
-    network = "Tower";
-}
-else if (signalStrength > 40)
-{
-    network = "Drone";
-}
-else
-{
-    network = "Satellite";
-}
-
-Python-Based Selection
-
-The ai_network.py module demonstrates availability-based selection using simulated network statuses.
-
-Its current priority is:
-
-Satellite
-Tower
-Drone
-No Network Available
-
-The Python module is a standalone demonstration and is not currently integrated into the live Flask dashboard's network-selection pipeline.
-
-🌍 Real-World Applications
-
-GlobalConnect explores potential applications in several areas:
-
-1. Remote and Rural Connectivity
-
-Providing alternative connectivity concepts for locations where terrestrial communication infrastructure is limited.
-
-2. Disaster Management
-
-Exploring hybrid connectivity solutions for emergency communication when conventional network infrastructure becomes unavailable.
-
-3. Smart Cities
-
-Supporting future research into intelligent connectivity management for smart infrastructure.
-
-4. Agriculture and Remote Monitoring
-
-Supporting IoT-based monitoring systems in geographically isolated agricultural regions.
-
-5. Emergency Communication
-
-Exploring the use of multiple connectivity layers to improve communication availability during critical situations.
-
-6. Future 6G Research
-
-Serving as an educational prototype for understanding heterogeneous networks, aerial communication, satellite-assisted connectivity, and intelligent network selection.
-
-🚀 Future Enhancements
+## 🚀 Future Scope
 
 The project can be extended with the following improvements:
 
-Implement real-time network availability detection.
-Integrate an actual AI/ML-based network selection model.
-Connect the network-selection module with the Flask dashboard.
-Implement real signal-strength measurements instead of simulated values.
-Explore real drone-based communication infrastructure.
-Integrate satellite communication hardware or a suitable satellite connectivity service.
-Implement intelligent handover between different network technologies.
-Add latency, bandwidth, packet loss, and network reliability monitoring.
-Develop a cloud-based monitoring platform.
-Add historical data storage and analytics.
-Implement mobile-friendly dashboard support.
-Explore software-defined networking for intelligent connectivity management.
-🔬 Project Scope and Limitations
+1. **Real AI/ML Integration:** Develop a trained machine learning model for intelligent network selection.
+2. **Real Satellite Connectivity:** Integrate compatible satellite communication hardware.
+3. **Drone-Based Communication:** Explore UAV-based communication infrastructure.
+4. **Advanced Network Monitoring:** Include latency, bandwidth, packet loss, and network availability.
+5. **5G and 6G Integration:** Explore advanced terrestrial and non-terrestrial network integration.
+6. **Cloud Integration:** Store and monitor network information through cloud services.
+7. **Advanced Dashboard:** Add detailed network performance analysis and historical data visualization.
+8. **Dynamic Network Switching:** Develop a more advanced handover mechanism between different network types.
 
-This project is an educational and experimental prototype demonstrating the concept of satellite-assisted hybrid connectivity for future 6G networks.
+## ⚠️ Project Limitations
 
-The current implementation:
+- This is an academic prototype demonstrating the concept of satellite-assisted 6G connectivity.
+- Signal strength values in the ESP32 demonstration are generated using random values.
+- The Python network module uses randomly generated signal and availability values.
+- The project does not establish an actual connection with a satellite or drone.
+- The prototype demonstrates network selection logic rather than a complete 6G communication infrastructure.
 
-Uses generated signal-strength values in the ESP32 firmware.
-Uses simulated network availability and signal values in the standalone Python module.
-Uses USB serial communication between the ESP32 and the Flask backend.
-Demonstrates network selection through software logic rather than actual radio-network handover.
-Does not establish real satellite or drone communication links.
+## 🎓 Project Information
 
-Actual 6G connectivity, satellite integration, drone communication, and autonomous network handover require additional hardware, communication interfaces, protocols, and infrastructure.
+| Detail                | Information                                             |
+| --------------------- | ------------------------------------------------------- |
+| Project Name          | GlobalConnect – Satellite-Assisted 6G Network           |
+| Project Domain        | Internet of Things (IoT), AI and Wireless Communication |
+| Project Type          | Academic / Prototype                                    |
+| Main Controller       | ESP32 DevKit V1                                         |
+| Programming Languages | Python, C++                                             |
+| Web Framework         | Flask                                                   |
+| Communication Concept | Tower, Drone and Satellite Integration                  |
 
-These capabilities are potential directions for future development.
+## 👩‍💻 Author
 
-🤝 Contributing
+**Subhashree Panda**
 
-Contributions, suggestions, and improvements are welcome!
+Computer Science Engineering Student
 
-To contribute:
+GitHub: [Subhashree76](https://github.com/Subhashree76)
 
-Fork this repository.
-Create a new feature branch.
-bash
-git checkout -b feature/your-feature-name
+## 🔗 Project Repository
 
-Make your changes.
-Commit your changes.
-bash
-git commit -m "Add: your feature description"
+[GlobalConnect – Satellite-Assisted 6G Network](https://github.com/Subhashree76/Global-Connect-Satellite-Assisted-6g-Network)
 
-Push the branch.
-bash
-git push origin feature/your-feature-name
+## 📚 References
 
-Open a Pull Request.
-🔮 Vision
+- [ESP32 Documentation](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/)
+- [Arduino Documentation](https://docs.arduino.cc/)
+- [Python Documentation](https://docs.python.org/3/)
+- [Flask Documentation](https://flask.palletsprojects.com/)
+- [6G and Satellite Network Research](https://www.indiascienceandtechnology.gov.in/research/architectures-and-protocols-integrated-6g-satellite-networks?language=en)
 
-Our vision is to explore a future where connectivity is not limited by geographical boundaries or dependence on a single communication infrastructure.
+## 📜 License
 
-By combining terrestrial networks, aerial platforms, and satellite communication with intelligent network selection, GlobalConnect aims to demonstrate a flexible connectivity architecture for future-generation communication systems.
+This project is available for educational and learning purposes. Please contact the repository owner for permission before redistributing or reusing the project.
 
-One Network Is Not Enough. Connect Everywhere with GlobalConnect.
+---
 
-👩‍💻 Author
-Subhashree
-GitHub: @Subhashree76
-Project Repository: Global Connect – Satellite-Assisted 6G Network
-
-📜 License
-No license is currently specified in this repository.
-
-If you intend to make this project open source, consider adding an appropriate license, such as the MIT License, after confirming that it matches your distribution and usage requirements.
-
-<p align="center">
-<b>🌐 GLOBALCONNECT</b>
-<br/>
-<i>Connecting the Present. Exploring the Future of 6G.</i>
-</p>
+\<p align="center">
+&#x20; \<b>🌐 GlobalConnect – Building the Future of Intelligent Connectivity\</b>
+&#x20; \<br>
+&#x20; \<i>Connecting Towers, Drones and Satellites for a Smarter Connected World.\</i>
+\</p>
