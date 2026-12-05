@@ -1,5 +1,5 @@
 # GlobalConnect-satellite-assisted-6g-network
-An IoT-based smart connectivity prototype integrating tower, drone, and satellite networks with intelligent network selection, sensor monitoring, and a real-time web dashboard for next-generation 6G communication.
+
 🌐 GlobalConnect – Satellite-Assisted 6G Network
 Intelligent Hybrid Connectivity Using Terrestrial Towers, Drones & Satellite Networks
 
